@@ -70,4 +70,37 @@ for x in my_dict.values():
 print("All keys & values")
 for x, y in my_dict.items():
     print(x, ":", y) # prints keys and values
-    
+
+# UPDATING VALUES
+# dictionaries are mutable so that means they can be updated whenever necessary
+# changing the values for an existing key or adding a new key-value pair item for example
+
+my_dict = {'Dave' : '001', 'Ava' : '002', 'Joe' : '003'}
+my_dict = ['Dave'] = '004' # Updating the value of Dave
+my_dict['Chris'] = '005' # Inserting a new key-value pair item into the my_dict
+print(my_dict)
+
+# DELETING ITEMS FROM A DICTIONARY
+# del(), pop(), popitem(), clear(), etc...
+
+my_dict = {'Dave' : '004', 'Ava' : '002', 'Joe' : '003', 'Chris' : '005'}
+del my_dict['Dave'] # removes key-value pair of 'Dave'
+my_dict.pop('Ava') # removes the value of key Ava
+my_dict.popitem() # removes the last or most recently inserted item
+print(my_dict)
+
+# CONVERTING A DICTIONARY INTO A DATAFRAME
+import pandas as pd
+emp_details = {'Employee' : {'Dave': {'ID' : '001',
+                                      'Salary' : 2000,
+                                      'Designation' : 'Python Developer'},
+                             'Ava': {'ID' : '002',
+                                     'Salary' : 2300,
+                                     'Designation' : 'Java Developer'},
+                             'Joe' : {'ID' : '003',
+                                      'Salary' : 1843,
+                                      'Designation' : 'Hadoop Developer'}}}
+
+df = pd.DataFrame(emp_details['Employee'])
+print(df)
+
